@@ -215,7 +215,7 @@ p:last-child { margin-bottom: 0; }
 .beast h3 { font-size: 1.25rem; margin-bottom: 6px; }
 .beast p { color: var(--ink-muted); font-size: 0.95rem; }
 .tag { display: inline-block; font: 700 0.72rem var(--font-body); font-style: normal; color: #fff; background: var(--rose); padding: 2px 8px; border-radius: 999px; vertical-align: 3px; margin-left: 4px; }
-.beast--boss { grid-column: 1 / -1; display: grid; grid-template-columns: 400px 1fr; gap: 28px; align-items: center; text-align: left; }
+.beast--boss { background: linear-gradient(180deg, rgb(32 47 78 / 0.97), rgb(19 30 51 / 0.97)), var(--grain); border-color: var(--gold); grid-column: 1 / -1; display: grid; grid-template-columns: 400px 1fr; gap: 28px; align-items: center; text-align: left; }
 .beast--boss .beast__stage { height: 360px; background: radial-gradient(ellipse 60% 30% at 50% 92%, rgb(229 200 120 / 0.28), transparent 70%); }
 .beast--boss p { color: #c9d1de; }
 .beast__kicker { color: var(--gold) !important; letter-spacing: 0.14em; font-size: 0.9rem; margin-bottom: 4px; }
@@ -252,7 +252,7 @@ p:last-child { margin-bottom: 0; }
 @media (max-width: 900px) { .talks { grid-template-columns: 1fr; max-width: 560px; } }
 
 /* ── 화면 ───────────────────────────── */
-.shots { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.shots { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-flow: dense; gap: 16px; }
 .shots__item { margin: 0; }
 .shots__item--wide { grid-column: span 2; grid-row: span 2; }
 .shots__item a { display: block; border-radius: 12px; overflow: hidden; border: 1px solid rgb(122 92 27 / 0.35); box-shadow: 0 10px 24px rgb(22 33 53 / 0.14); background: var(--navy); }
@@ -334,3 +334,11 @@ kbd {
   .sprite, .hero__scroll span { animation: none; }
   .btn, .shots__item img { transition: none; }
 }
+
+/* 좁은 휴대폰: 직업 탭 셋을 한 줄에 */
+@media (max-width: 460px) {
+  .dex__tabs { gap: 6px; }
+  .dex__tabs button { gap: 6px; padding: 4px 12px 4px 4px; font-size: 0.95rem; }
+  .dex__tabs button img { width: 34px; height: 34px; }
+}
+.beast--boss p { font-size: 1rem; }

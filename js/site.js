@@ -47,7 +47,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const a = items[index];
     img.src = a.href;
     img.alt = a.querySelector("img").alt;
-    caption.textContent = a.parentElement.querySelector("p").textContent;
+    const p = a.parentElement.querySelector("p");
+    const badge = p.querySelector(".dev");
+    caption.textContent = badge ? `${badge.textContent} · ${p.textContent.slice(badge.textContent.length)}` : p.textContent;
   };
   items.forEach((a, i) =>
     a.addEventListener("click", (e) => {
