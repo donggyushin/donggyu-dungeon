@@ -10,8 +10,6 @@
 | `01-village-quest-marks` | 마을 시장, 퀘스트 표시가 뜬 마을 사람 | 휴대폰 |
 | `02-quest-dialog` | 미엘과의 대화 창(받기) | 휴대폰 |
 | `03-field-ridge` | 남쪽 들판의 흙길 | 휴대폰 |
-| `04-field-thorn-boar` | 가시 멧돼지·슬라임과 싸움 | 휴대폰 |
-| `05-field-spore-cap` | 포자 버섯 | 휴대폰 |
 | `06-quest-claim` | 토마에게 보상 받기 | 휴대폰 |
 | `07-quest-list` | 퀘스트 목록 창 | 휴대폰 |
 | `08-dungeon-hall` | 옛 성의 첫 홀 | 휴대폰 |
@@ -19,5 +17,19 @@
 | `10-pc-dungeon` | PC 화면의 던전 | PC |
 | `11-field-reward` | 들판에서 사냥 보상(경험치·골드) | 휴대폰 |
 | `12-pc-town` | PC 화면의 마을 입구 | PC |
+| `13-moss-woods-fight` | 이끼 숲길의 포자 버섯 | PC |
+| `14-moss-woods-camp` | 이끼 숲길 캠프와 마차 | PC |
+| `15-golem-vale-fight` | 골렘 골짜기의 이끼 골렘 | PC |
+| `16-cave-countdown` | 골짜기 끝 던전 입구, 입장 세기 | PC |
+| `17-coach` | 마차 창(갈 곳 고르기) | PC |
+| `18-map-sheet` | 펼친 지도(이끼 숲길) | PC |
+| `19-new-monsters` | 마을 앞 삽콩·고리귀·슬라임 | PC |
+| `20-blacksmith` | 대장장이 브론 | PC |
+| `21-gear-shop` | 장비 상점 창 | PC |
+| `22-golem-vale-camp` | 골렘 골짜기 캠프 | PC |
+| `23-village-minimap` | 광장과 작은 지도 | PC |
 
-`01`과 `08`은 큰 칸이라 원본(1280)도 함께 불러옵니다.
+`01`과 `08`은 큰 칸이라 원본(1280)도 함께 불러옵니다. `17`, `18`, `21`은 소개의 "길 위의 도움" 칸에도 640 사진을 씁니다.
+
+빌드 19(1.12.0)에서 `04-field-thorn-boar`, `05-field-spore-cap`은 뺐습니다(가시 멧돼지와 포자 버섯이 마을 들판에서 이끼 숲길로 옮겨 갔습니다).
+구역 그림 `img/art/moss-*.webp`, `img/art/vale-*.webp`는 게임의 이끼 숲길·골렘 골짜기 로딩 그림입니다.

@@ -162,7 +162,15 @@ p:last-child { margin-bottom: 0; }
   .feature__art, .feature--flip .feature__art { grid-column: 1; grid-row: 1; }
   .feature__text, .feature--flip .feature__text { grid-column: 1; grid-row: 2; margin: -36px 14px 0; }
 }
-.facts { list-style: none; padding: 0; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; max-width: 880px; }
+/* 길 위의 도움: 마차, 지도, 장비 상점. 사진 한 장과 짧은 설명 */
+.aids { list-style: none; padding: 0; margin: 0 0 clamp(40px, 7vw, 72px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.aid { padding: 14px 14px 20px; }
+.aid img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; border: 1px solid rgb(201 162 75 / 0.5); margin-bottom: 14px; }
+.aid h3 { font-size: 1.2rem; margin-bottom: 6px; }
+.aid p { color: #c9d1de; font-size: 0.95rem; margin: 0; }
+@media (max-width: 960px) { .aids { grid-template-columns: 1fr; max-width: 560px; margin-left: auto; margin-right: auto; } }
+.feature__kicker { color: var(--gold); letter-spacing: 0.14em; font-size: 0.9rem; margin: 0 0 4px; }
+.facts { list-style: none; padding: 0; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 880px; }
 .facts li { text-align: center; padding: 18px 8px; border-top: 1px solid var(--gold); border-bottom: 1px solid rgb(201 162 75 / 0.4); }
 .facts strong { display: block; font-family: var(--font-title); font-size: clamp(1.5rem, 3vw, 2rem); color: var(--navy); }
 .facts span { color: var(--ink-muted); font-size: 0.92rem; }
@@ -213,7 +221,8 @@ p:last-child { margin-bottom: 0; }
 @keyframes sprite-run { from { background-position: 0 0; } to { background-position: calc(var(--fw) * 8 * var(--s) * -1px) 0; } }
 
 /* ── 몬스터 ───────────────────────────── */
-.bestiary { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.bestiary { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.beast .beast__home { color: var(--gold); font-size: 0.82rem; letter-spacing: 0.08em; margin: -2px 0 8px; }
 .beast { background: #fbf8f0; border: 1px solid rgb(122 92 27 / 0.28); border-radius: var(--radius); padding: 18px 18px 22px; text-align: center; box-shadow: 0 10px 24px rgb(22 33 53 / 0.08); }
 .beast__stage { height: 190px; display: grid; place-items: end center; position: relative; margin-bottom: 10px; background: radial-gradient(ellipse 70% 40% at 50% 92%, rgb(78 122 86 / 0.28), transparent 70%); border-radius: 10px; }
 .beast h3 { font-size: 1.25rem; margin-bottom: 6px; }
@@ -294,10 +303,12 @@ p:last-child { margin-bottom: 0; }
 .touch li { display: flex; gap: 16px; align-items: center; }
 .touch b { display: block; color: #fff; }
 .touch span { color: #c3cbd9; font-size: 0.95rem; }
-.touch__pad, .touch__btn, .touch__tap { flex-shrink: 0; width: 52px; height: 52px; border-radius: 50%; position: relative; }
+.touch__pad, .touch__btn, .touch__tap, .touch__map { flex-shrink: 0; width: 52px; height: 52px; border-radius: 50%; position: relative; }
 .touch__pad { border: 2px solid rgb(229 200 120 / 0.7); background: radial-gradient(circle, rgb(229 200 120 / 0.35) 0 9px, transparent 10px), rgb(13 21 38 / 0.6); }
 .touch__btn { background: radial-gradient(circle at 40% 35%, #3b5384, #16223b); box-shadow: 0 0 0 2px var(--gold), inset 0 0 0 5px rgb(229 200 120 / 0.18); }
 .touch__btn--s { width: 38px; height: 38px; margin: 7px; }
+.touch__map { border-radius: 8px; border: 2px solid var(--gold); background: linear-gradient(135deg, rgb(120 160 90 / 0.55), rgb(60 110 120 / 0.55)), rgb(13 21 38 / 0.6); }
+.touch__map::after { content: ""; position: absolute; left: 50%; top: 50%; translate: -50% -50%; border: 7px solid transparent; border-bottom: 12px solid var(--gold-bright); border-top: 0; }
 .touch__tap { background: radial-gradient(circle, var(--gold-bright) 0 5px, rgb(229 200 120 / 0.35) 6px 12px, transparent 13px); border: 1px dashed rgb(229 200 120 / 0.6); }
 .keys { width: 100%; border-collapse: collapse; }
 .keys th { text-align: left; font-weight: 600; color: #c3cbd9; padding: 9px 12px 9px 0; white-space: nowrap; width: 1%; }
