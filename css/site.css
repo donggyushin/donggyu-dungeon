@@ -105,7 +105,7 @@ h1 { width: 26vw; filter: drop-shadow(0 4px 0 #10397133); }
   grid-template-columns: .8fr 1.2fr;
   align-items: center;
   gap: 7%;
-  padding: clamp(56px, 6vw, 90px) 0 38px;
+  padding: clamp(56px, 6vw, 90px) 0 24px;
 }
 .party { display: flex; justify-content: center; align-items: end; margin-bottom: 16px; }
 i {
@@ -154,28 +154,55 @@ button {
 button svg { fill: currentColor; width: 10px; }
 button:hover, button:active { color: #ae551f; }
 
-/* 준비 상태 */
-.divider { display: flex; align-items: center; gap: 20px; }
+/* 초대와 내려받기 */
+.divider { display: flex; align-items: center; height: 44px; gap: 20px; }
 .divider::before,.divider::after { content: ""; flex: 1; height: 1px; background: #decc9f; }
 .slime { width: 56px; height: 64px; background-image: url("../img/sprite/slime-idle.webp"); }
-footer { padding-bottom: 42px; }
-footer h2 { margin: 12px 0; font-size: 21px; }
+footer { padding-bottom: 24px; }
+.invite-note { margin: 10px 0 14px; font-size: 15px; line-height: 1.55; }
+.invite {
+  display: inline-flex;
+  vertical-align: top;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  min-height: 50px;
+  padding: 8px 30px;
+  background: linear-gradient(#ffdf77 50%, #ffcc55 50%);
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: inset 0 3px #fff4be, inset 0 -3px #e99a32,
+              -3px 0 var(--ink), 3px 0 var(--ink), 0 -3px var(--ink),
+              0 6px var(--ink), 0 9px #eadcb9;
+}
+.invite:hover { background: #ffe48b; }
+.invite:active { transform: translateY(3px); }
+.invite:focus-visible { outline-color: #1059ab; outline-offset: 9px; }
+.downloads { display: flex; align-items: center; justify-content: center; margin-top: 24px; }
+.downloads h2 { font-size: 16px; }
 ul { display: flex; justify-content: center; list-style: none; padding: 0; }
 li { padding: 0 26px; font-weight: 700; line-height: 1.5; }
 li + li { border-left: 1px solid #decc9f; }
 li span { font-size: 14px; margin-left: 6px; color: #57695d; font-weight: 500; }
-footer p { margin-top: 32px; font-size: 13px; color: #656958; }
+.credit { margin-top: 12px; font-size: 13px; color: #656958; }
 @media (max-width: 900px) {
-  #journey { grid-template-columns: 100%; gap: 36px; padding: 48px 0 12px; max-width: 620px; }
+  #journey { grid-template-columns: 100%; gap: 30px; padding: 40px 0 6px; max-width: 620px; }
   .letter p { max-width: 27em; }
+}
+@media (max-width: 720px) {
+  footer { padding-bottom: 16px; }
+  .invite-note { font-size: 14px; }
+  .invite-note span { display: block; }
+  .downloads h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  li { padding: 0 3vw; font-size: 14px; }
+  li span { margin-left: 2px; font-size: 13px; }
 }
 @media (max-width: 600px) {
   #journey, footer { width: 90%; }
   .letter p { width: 96%; font-size: 15px; }
   .prints { padding: 4px; }
-  li { padding: 0 4vw; min-width: 27vw; font-size: 15px; }
-  li span { display: block; margin: 4px 0 0; }
-  footer { padding-bottom: 28px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
