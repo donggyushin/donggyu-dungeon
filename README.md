@@ -1,20 +1,16 @@
-# 동규던전 소개 페이지
+# 동유 (同遊)
 
-빌드 도구 없는 정적 페이지입니다. `index.html`, `css/site.css`, `js/site.js`와 `img/`, `fonts/`만 있습니다.
-
-## 로컬에서 보기
+고원 언덕에서 시작하는 온라인 협동 RPG 소개 페이지입니다. 별도 빌드 없이 `index.html`을 열거나 이 폴더에서 아래 명령을 실행해 확인할 수 있습니다.
 
 ```sh
-python3 -m http.server 8000
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-## 고칠 때
+- 첫 화면은 `img/art/highland.webp`와 세로용 `img/art/highland-mobile.webp` 중 하나를 표시합니다. 제목은 `img/art/dongyu.svg`입니다.
+- [게임 화면 세 장](SHOTS.md)은 화살표 버튼, 키보드 방향키, 터치로 넘깁니다. 내려받기 영역에는 플랫폼별 준비 상태만 표시합니다.
+- `css/site.css`에서 여덟 칸짜리 캐릭터 그림을 움직입니다. 기기의 동작 줄이기 설정을 따릅니다.
+- 제목과 소개 문구는 [Hahmlet](fonts/OFL-Hahmlet.txt) 글꼴을 사용합니다. 글자가 바뀌면 원본 가변 글꼴에서 필요한 글자를 다시 추립니다.
 
-- 사진을 바꾸려면 [SHOTS.md](SHOTS.md)를 보십시오. 파일 이름은 고정입니다.
-- 제목 글꼴(`fonts/hahmlet-subset.woff2`)에는 페이지에 쓰인 글자만 들어 있습니다. 제목이나 본문에 새 글자를 쓰면 글꼴을 다시 줄여야 합니다. 원본은 [Hahmlet](https://github.com/hyper-type/hahmlet)(SIL OFL 1.1)입니다.
-
-  ```sh
-  pyftsubset Hahmlet-Variable.ttf --text-file=<페이지 글자 목록> --flavor=woff2 --layout-features='*' --output-file=fonts/hahmlet-subset.woff2
-  ```
-
-- 움직이는 도트(`img/sprite/*-idle.webp`)는 8칸짜리 가로 띠입니다. 칸 크기는 `index.html`의 `--fw`, `--fh`에 적습니다.
+```sh
+pyftsubset Hahmlet-Variable.ttf --text-file=index.html --flavor=woff2 --layout-features='*' --output-file=fonts/hahmlet-subset.woff2
+```
